@@ -1,0 +1,53 @@
+name: kata5
+
+x-catalogo: &catalogo
+  build: .
+  restart: on-failure
+  depends_on:
+    consul:
+      condition: service_healthy
+
+services:
+  consul:
+    image: hashicorp/consul:2.1.1
+    command: ["agent", "-dev", "-client=0.0.0.0"]
+    environment:
+      CONSUL_LOCAL_CONFIG: '{"dns_config":{"only_passing":true}}'
+    ports:
+      - "127.0.0.1:8500:8500"
+    healthcheck:
+      test: ["CMD", "consul", "operator", "raft", "list-peers"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  nginx:
+    image: nginx:1.28-alpine
+    depends_on:
+      consul:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8085:80"
+    volumes:
+      - "./nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+
+  v1a:
+    <<: *catalogo
+    environment: { NODE_ID: "v1-a", CATALOG_VERSION: "v1" }
+
+  v1b:
+    <<: *catalogo
+    environment: { NODE_ID: "v1-b", CATALOG_VERSION: "v1" }
+
+  v2a:
+    <<: *catalogo
+    environment: { NODE_ID: "v2-a", CATALOG_VERSION: "v2" }
+
+  v2b:
+    <<: *catalogo
+    environment: { NODE_ID: "v2-b", CATALOG_VERSION: "v2" }
+
+  v1c:
+    <<: *catalogo
+    profiles: ["extra"]
+    environment: { NODE_ID: "v1-c", CATALOG_VERSION: "v1" }
