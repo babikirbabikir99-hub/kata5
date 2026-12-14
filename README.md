@@ -113,6 +113,10 @@ docker compose up -d
 - **Día 1.** Configuré los dos grupos de réplicas y el descubrimiento por
   DNS SRV. Verifiqué el reparto inicial, la baja de `v1a` y el alta de
   `v1c` con NGINX en marcha.
+- **Día 2.** Cambié el puerto público de NGINX de `8085` a `8086` y
+  volví a desplegar el proyecto. Verifiqué el reparto inicial, la baja
+  de `v1a` y el alta de `v1c` usando las mismas URL en el puerto `8086`
+  durante las tres pruebas. NGINX siguió en marcha durante la baja y el alta.
 
 ## Vídeo explicativo
 
