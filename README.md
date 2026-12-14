@@ -116,4 +116,4 @@ docker compose up -d
 
 ## Vídeo explicativo
 
-Pendiente de añadir el enlace tras la grabación.
+[Ver la defensa de la Kata 5](https://youtu.be/-M6pv_gATgw)
