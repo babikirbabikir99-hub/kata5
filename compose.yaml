@@ -33,21 +33,21 @@ services:
 
   v1a:
     <<: *catalogo
-    environment: { NODE_ID: "v1-a", CATALOG_VERSION: "v1" }
+    environment: { NODE_ID: "catalogo-v1-a", CATALOG_VERSION: "v1" }
 
   v1b:
     <<: *catalogo
-    environment: { NODE_ID: "v1-b", CATALOG_VERSION: "v1" }
+    environment: { NODE_ID: "catalogo-v1-b", CATALOG_VERSION: "v1" }
 
   v2a:
     <<: *catalogo
-    environment: { NODE_ID: "v2-a", CATALOG_VERSION: "v2" }
+    environment: { NODE_ID: "catalogo-v2-a", CATALOG_VERSION: "v2" }
 
   v2b:
     <<: *catalogo
-    environment: { NODE_ID: "v2-b", CATALOG_VERSION: "v2" }
+    environment: { NODE_ID: "catalogo-v2-b", CATALOG_VERSION: "v2" }
 
   v1c:
     <<: *catalogo
-    profiles: ["extra"]
-    environment: { NODE_ID: "v1-c", CATALOG_VERSION: "v1" }
+    profiles: [ "extra" ]
+    environment: { NODE_ID: "catalogo-v1-c", CATALOG_VERSION: "v1" }

@@ -117,6 +117,12 @@ docker compose up -d
   volví a desplegar el proyecto. Verifiqué el reparto inicial, la baja
   de `v1a` y el alta de `v1c` usando las mismas URL en el puerto `8086`
   durante las tres pruebas. NGINX siguió en marcha durante la baja y el alta.
+- **Día 3.** Cambié los identificadores de las réplicas y repetí las
+  pruebas en el puerto `8086`. En la ruta v1 respondieron inicialmente
+  `catalogo-v1-a` y `catalogo-v1-b`. Al parar `v1a`, quedó
+  `catalogo-v1-b`, y al arrancar `v1c`, se incorporó `catalogo-v1-c`.
+  La ruta v2 siguió repartiendo entre `catalogo-v2-a` y `catalogo-v2-b`
+  durante la baja y el alta, con NGINX en marcha.
 
 ## Vídeo explicativo
 
